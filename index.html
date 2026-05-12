@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>OPD Doctor Shift Preference</title>
+
+  <style>
+    body{
+      font-family: Arial, sans-serif;
+      background:#f4f7fb;
+      margin:0;
+      padding:20px;
+    }
+
+    .container{
+      max-width:700px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    h1{
+      text-align:center;
+      color:#0b5cab;
+      margin-bottom:25px;
+    }
+
+    label{
+      font-weight:bold;
+      display:block;
+      margin-top:15px;
+      margin-bottom:5px;
+    }
+
+    select,
+    input,
+    textarea{
+      width:100%;
+      padding:10px;
+      border:1px solid #ccc;
+      border-radius:8px;
+      font-size:15px;
+    }
+
+    .shift-box{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .shift-item{
+      background:#eef4ff;
+      padding:10px;
+      border-radius:8px;
+    }
+
+    button{
+      width:100%;
+      margin-top:25px;
+      padding:14px;
+      background:#0b5cab;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    button:hover{
+      background:#084a8c;
+    }
+
+    .success{
+      display:none;
+      margin-top:20px;
+      padding:12px;
+      background:#d4edda;
+      color:#155724;
+      border-radius:8px;
+    }
+
+    @media(max-width:600px){
+      .shift-box{
+        grid-template-columns:1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>OPD Doctor Shift Preference</h1>
+
+  <form id="shiftForm">
+
+    <label>Doctor Name</label>
+    <select id="doctorName" required>
+      <option value="">Select Doctor</option>
+      <option>Dr Ravi</option>
+      <option>Dr Kumar</option>
+      <option>Dr Perera</option>
+      <option>Dr Silva</option>
+    </select>
+
+    <label>Date</label>
+    <input type="date" id="date" required>
+
+    <label>Select Preferred Shifts</label>
+
+    <div class="shift-box">
+
+      <div class="shift-item">
+        <input type="checkbox" value="7am-12pm" class="shift">
+        Morning (7am–12pm)
+      </div>
+
+      <div class="shift-item">
+        <input type="checkbox" value="12pm-4pm" class="shift">
+        Afternoon (12pm–4pm)
+      </div>
+
+      <div class="shift-item">
+        <input type="checkbox" value="4pm-8pm" class="shift">
+        Evening (4pm–8pm)
+      </div>
+
+      <div class="shift-item">
+        <input type="checkbox" value="8pm-7am" class="shift">
+        Night (8pm–7am)
+      </div>
+
+    </div>
+
+    <label>Preference Level</label>
+    <select id="preference">
+      <option>P1</option>
+      <option>P2</option>
+    </select>
+
+    <label>Remarks</label>
+    <textarea id="remarks" rows="3"></textarea>
+
+    <button type="submit">Submit Preference</button>
+
+    <div class="success" id="successMsg">
+      Preference submitted successfully.
+    </div>
+
+  </form>
+
+</div>
+
+<script>
+
+document.getElementById("shiftForm").addEventListener("submit", function(e){
+
+    e.preventDefault();
+
+    const doctor = document.getElementById("doctorName").value;
+    const date = document.getElementById("date").value;
+    const preference = document.getElementById("preference").value;
+    const remarks = document.getElementById("remarks").value;
+
+    let shifts = [];
+
+    document.querySelectorAll(".shift:checked").forEach((item)=>{
+        shifts.push(item.value);
+    });
+
+    if(shifts.length === 0){
+        alert("Please select at least one shift.");
+        return;
+    }
+
+    const formData = {
+        doctor,
+        date,
+        shifts,
+        preference,
+        remarks
+    };
+
+    console.log(formData);
+
+    /*
+    ======================================
+    LATER:
+    Replace this with Google Sheet API
+    or Google Apps Script integration
+    ======================================
+    */
+
+    document.getElementById("successMsg").style.display = "block";
+
+    document.getElementById("shiftForm").reset();
+
+});
+
+</script>
+
+</body>
+</html>
